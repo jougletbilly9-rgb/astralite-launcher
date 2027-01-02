@@ -349,10 +349,10 @@
    "server": true
   },
   {
-   "path": "mods/astralite-1.20.1-2.10.0.jar",
-   "src": "files/commun/mods/astralite-1.20.1-2.10.0.jar",
-   "sha1": "be1ab0bec7b7add9a2ffdd784b106cdc8af1d44c",
-   "size": 10034766,
+   "path": "mods/astralite-1.20.1-2.11.0.jar",
+   "src": "files/commun/mods/astralite-1.20.1-2.11.0.jar",
+   "sha1": "3bca7387557d5729d4521f9195ef6e6979bebc42",
+   "size": 10067145,
    "policy": "sync",
    "variants": [
     "detaillee",
@@ -930,10 +930,10 @@
    "server": true
   },
   {
-   "path": "mods/mikasrevs_phone-1.3.11-volty3.jar",
-   "src": "files/commun/mods/mikasrevs_phone-1.3.11-volty3.jar",
-   "sha1": "0083aec3140bc027db7c1e23e899444c750e8d6e",
-   "size": 3129926,
+   "path": "mods/mikasrevs_phone-1.3.11-volty4.jar",
+   "src": "files/commun/mods/mikasrevs_phone-1.3.11-volty4.jar",
+   "sha1": "ba50af327c6b196865867fd98e5a06ed7408513a",
+   "size": 3132555,
    "policy": "sync",
    "variants": [
     "detaillee",
