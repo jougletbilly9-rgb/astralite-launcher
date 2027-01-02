@@ -1,7 +1,7 @@
 {
   "name": "astralite-launcher",
   "productName": "Astralite",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "description": "Launcher du serveur Astralite",
   "author": "Astralite",
   "private": true,
