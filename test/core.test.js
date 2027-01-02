@@ -294,3 +294,17 @@ test('les mods ajoutés par lien (JEI) sont dans le pack, pour toutes les versio
     assert.deepEqual(pack.files.find((f) => f.path === expected.path), expected);
   }
 });
+
+test("l'interface ne cite que des fichiers et des appels qui existent", () => {
+  const ui = path.join(__dirname, '..', 'src', 'ui');
+  const read = (name) => fs.readFileSync(path.join(ui, name), 'utf8');
+  const html = read('index.html');
+  const scripts = read('app.js') + read('ouverture.js');
+  const cited = [...html.matchAll(/(?:src|href|poster)="([^"]+)"/g), ...scripts.matchAll(/src: '([^']+)'/g), ...read('style.css').matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
+  assert.ok(cited.includes('logo.webp') && cited.includes('ouverture.js'));
+  for (const name of cited) assert.ok(fs.existsSync(path.join(ui, name)), name);
+  const preload = fs.readFileSync(path.join(ui, '..', 'preload.js'), 'utf8');
+  const list = (name) => preload.match(new RegExp(`${name} = \\[(.*?)\\]`))[1].match(/[\w-]+/g);
+  for (const [, event] of scripts.matchAll(/launcher\.on\('([\w-]+)'/g)) assert.ok(list('EVENTS').includes(event), event);
+  for (const [, call] of scripts.matchAll(/launcher\.(?!on\()(\w+)\(/g)) assert.ok(list('CALLS').includes(call), call);
+});
