@@ -1,3 +1,5 @@
-# 🔧 Les patchs arrivent ici
-- À chaque mise à jour du serveur ou du launcher, le bot annonce les nouveautés dans ce salon.
-- Rien à télécharger cette fois.
+# 🔧 Patch du 2 janvier : chat et annonces
+- Dans #🎮・chat-minecraft, le grade du jeu s'affiche maintenant devant le pseudo, comme **[Admin] Mealty**.
+- Les patchs arrivent ici dès la réouverture du serveur.
+
+Rien à télécharger cette fois.
