@@ -296,6 +296,7 @@ launcher.on('update', ({ version }) => offerLauncher(version));
 
 guard(async () => {
   state = await launcher.state();
+  $('settings-button').disabled = false;
   renderVariants();
   renderRam();
   $('version').textContent = `Launcher ${state.version}, Minecraft ${state.minecraft}`;
@@ -307,11 +308,15 @@ guard(async () => {
 
 // La vidéo, son compris, s'arrête dès que la fenêtre n'est plus au premier plan, pour laisser le PC au jeu.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let opened = false; // l'ouverture est muette : la vidéo et son son attendent sa fin
 function animate() {
-  const moving = document.hasFocus() && !reduced.matches;
+  const moving = opened && document.hasFocus() && !reduced.matches;
   if (moving) $('fond').play().catch(() => {});
   else $('fond').pause();
 }
 for (const event of ['focus', 'blur']) window.addEventListener(event, animate);
 reduced.addEventListener('change', animate);
-animate();
+ouverture.terminee.then(() => {
+  opened = true;
+  animate();
+});
