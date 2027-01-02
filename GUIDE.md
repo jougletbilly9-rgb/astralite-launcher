@@ -47,14 +47,21 @@ Pour une annonce avec des photos, ajoute un article dans `pack/news.json` : il s
 
 ### Le salon « patch » du Discord
 
-Le bot du serveur regarde ce dépôt toutes les dix minutes et annonce seul chaque mise à jour, quel que soit son auteur. Il attend que plus rien ne bouge pendant cinq minutes, puis il publie :
+Le bot du serveur annonce seul chaque mise à jour de ce dépôt, quel que soit son auteur :
+
+- **Pack et `pack/patch.md`** : quelques secondes après la réouverture du serveur. Envoie donc tout sur GitHub **avant** de redémarrer. Un envoi fait dans les 15 minutes après la réouverture est encore annoncé ; plus tard, il attend le prochain démarrage.
+- **Launcher** : 1 à 3 minutes après la publication de la *release*, sans redémarrage.
+
+Pas de redémarrage prévu ? En jeu, un opérateur tape `/patch` pour voir ce qui attend, puis clique sur **[Envoyer]** (ou tape `/patch envoyer`).
+
+Voici ce qu'il publie :
 
 - **Pack** : le même texte que dans « Nouveautés », avec la liste des mods ajoutés, mis à jour et retirés.
 - **Launcher** : la note de la *release*, jusqu'à la ligne « Installation » ou « Télécharge ».
 
 Pour un message plus détaillé, remplace le contenu de `pack/patch.md` et envoie-le en même temps que `pack/pack.json` : le bot le publie tel quel, à la place du sien. Ce fichier sert aussi à annoncer un changement fait seulement sur le serveur, que le bot ne voit pas : envoie-le alors tout seul.
 
-Le bot ne travaille que si le serveur est allumé. Sinon, il publie tout au démarrage suivant.
+Le bot ne travaille que si le serveur est allumé.
 
 ## 5. Publier le launcher
 
