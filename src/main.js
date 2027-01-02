@@ -36,6 +36,7 @@ const CHECK_LAUNCHER = 5 * 60 * 1000;
 
 let window;
 let pack;
+let ready; // réglages et liste des mods lus : la fenêtre, elle, n'attend pas
 let settings = { variant: null, ramGb: {} };
 let busy = false;
 let normalBounds = null;
@@ -334,6 +335,7 @@ const handlers = {
 for (const [name, handler] of Object.entries(handlers)) {
   ipcMain.handle(name, async (event, ...args) => {
     try {
+      await ready;
       return { value: await handler(...args) };
     } catch (error) {
       console.error(name, error);
@@ -407,7 +409,10 @@ function createWindow() {
   window.removeMenu();
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   window.webContents.on('will-navigate', (event) => event.preventDefault());
-  window.once('ready-to-show', () => window.show());
+  window.once('ready-to-show', () => {
+    window.show();
+    send('shown');
+  });
   window.loadFile(path.join(__dirname, 'ui', 'index.html'));
 }
 
@@ -419,13 +424,15 @@ if (!app.requestSingleInstanceLock()) {
     window?.focus();
   });
   app.whenReady().then(async () => {
-    await loadLocal();
-    ({ pack } = await loadPack(sources));
+    // La fenêtre s'ouvre aussitôt : les réglages et la liste des mods se lisent pendant l'animation d'ouverture.
+    ready = Promise.all([loadLocal(), loadPack(sources)]).then(([, loaded]) => ({ pack } = loaded));
     createWindow();
-    window.webContents.once('did-finish-load', () => {
+    window.webContents.once('did-finish-load', async () => {
+      await ready;
       refreshSkin();
       watchLauncher();
     });
+    await ready;
     setInterval(() => lookForPack().catch(() => {}), CHECK_PACK);
   });
   app.on('window-all-closed', () => app.quit());
