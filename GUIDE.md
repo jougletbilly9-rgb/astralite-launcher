@@ -45,6 +45,17 @@ La fenêtre « Nouveautés » se remplit toute seule, à chaque ouverture du lau
 
 Pour une annonce avec des photos, ajoute un article dans `pack/news.json` : il s'affiche avec les autres, à sa date.
 
+### Le salon « patch » du Discord
+
+Le bot du serveur regarde ce dépôt toutes les dix minutes et annonce seul chaque mise à jour, quel que soit son auteur. Il attend que plus rien ne bouge pendant cinq minutes, puis il publie :
+
+- **Pack** : le même texte que dans « Nouveautés », avec la liste des mods ajoutés, mis à jour et retirés.
+- **Launcher** : la note de la *release*, jusqu'à la ligne « Installation » ou « Télécharge ».
+
+Pour un message plus détaillé, remplace le contenu de `pack/patch.md` et envoie-le en même temps que `pack/pack.json` : le bot le publie tel quel, à la place du sien. Ce fichier sert aussi à annoncer un changement fait seulement sur le serveur, que le bot ne voit pas : envoie-le alors tout seul.
+
+Le bot ne travaille que si le serveur est allumé. Sinon, il publie tout au démarrage suivant.
+
 ## 5. Publier le launcher
 
 1. Augmente `version` dans `package.json`.
